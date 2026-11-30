@@ -10,7 +10,8 @@ import {
   IonCardHeader,
   IonCardTitle,
   IonCardContent,
-  IonBadge
+  IonBadge,
+  IonSearchbar
 } from '@ionic/angular';
 
 import { Equipo } from '../models/equipo';
@@ -30,12 +31,15 @@ import { EquipoService } from '../services/equipo';
     IonCardHeader,
     IonCardTitle,
     IonCardContent,
-    IonBadge
+    IonBadge,
+    IonSearchbar
   ],
 })
 export class Tab1Page implements OnInit {
 
   equipos: Equipo[] = [];
+  equiposFiltrados: Equipo[] = [];
+  busqueda: string = '';
 
   constructor(
     private equipoService: EquipoService,
@@ -50,6 +54,7 @@ export class Tab1Page implements OnInit {
     this.equipoService.obtenerEquipos().subscribe({
       next: (datos) => {
         this.equipos = datos;
+        this.filtrarEquipos();
         console.log('Equipos cargados:', datos);
         this.cdr.detectChanges();
       },
@@ -59,4 +64,20 @@ export class Tab1Page implements OnInit {
     });
   }
 
+  buscarEquipos(event: CustomEvent) {
+    this.busqueda = event.detail.value || '';
+    this.filtrarEquipos();
+    this.cdr.detectChanges();
+  }
+
+  filtrarEquipos() {
+    const texto = this.busqueda.toLowerCase().trim();
+
+    this.equiposFiltrados = this.equipos.filter(equipo =>
+      equipo.nombre.toLowerCase().includes(texto) ||
+      equipo.marca.toLowerCase().includes(texto) ||
+      equipo.modelo.toLowerCase().includes(texto) ||
+      equipo.numeroSerie.toLowerCase().includes(texto)
+    );
+  }
 }

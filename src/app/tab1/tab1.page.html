@@ -8,9 +8,17 @@
 
   <h2>Equipos registrados</h2>
 
-  <p>Total de equipos: {{ equipos.length }}</p>
+  <ion-searchbar placeholder="Buscar equipo..." (ionInput)="buscarEquipos($event)">
+  </ion-searchbar>
 
-  @for (equipo of equipos; track equipo.id) {
+  <p>Total de equipos: {{ equipos.length }}</p>
+  <p>Equipos encontrados: {{ equiposFiltrados.length }}</p>
+
+  @if (equiposFiltrados.length === 0) {
+  <p>No se encontraron equipos.</p>
+  }
+
+  @for (equipo of equiposFiltrados; track equipo.id) {
 
   <ion-card>
 
