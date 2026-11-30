@@ -1,15 +1,39 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 1 </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Inventario informático</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <h2>Equipos registrados</h2>
+
+  <p>Total de equipos: {{ equipos.length }}</p>
+
+  @for (equipo of equipos; track equipo.id) {
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>{{ equipo.nombre }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p><strong>Marca:</strong> {{ equipo.marca }}</p>
+      <p><strong>Modelo:</strong> {{ equipo.modelo }}</p>
+      <p><strong>Categoría:</strong> {{ equipo.categoria }}</p>
+      <p><strong>Número de serie:</strong> {{ equipo.numeroSerie }}</p>
+      <p><strong>Ubicación:</strong> {{ equipo.ubicacion }}</p>
+
+      <ion-badge color="primary">
+        {{ equipo.estado }}
+      </ion-badge>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  }
+
 </ion-content>
