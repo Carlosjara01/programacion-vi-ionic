@@ -1,0 +1,57 @@
+[
+    {
+        "id": 1,
+        "nombre": "Notebook",
+        "categoria": "Computadoras",
+        "marca": "Lenovo",
+        "modelo": "ThinkPad T480",
+        "numeroSerie": "INV-001",
+        "estado": "En uso",
+        "ubicacion": "Administracion",
+        "imagen": "notebook.jpg"
+    },
+    {
+        "id": 2,
+        "nombre": "Monitor",
+        "categoria": "Perifericos",
+        "marca": "Samsung",
+        "modelo": "S24F350",
+        "numeroSerie": "INV-002",
+        "estado": "Disponible",
+        "ubicacion": "Deposito",
+        "imagen": "monitor.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Impresora",
+        "categoria": "Impresoras",
+        "marca": "HP",
+        "modelo": "LaserJet 1020",
+        "numeroSerie": "INV-003",
+        "estado": "En mantenimiento",
+        "ubicacion": "Soporte tecnico",
+        "imagen": "impresora.jpg"
+    },
+    {
+        "id": 4,
+        "nombre": "Router",
+        "categoria": "Redes",
+        "marca": "TP-Link",
+        "modelo": "Archer C6",
+        "numeroSerie": "INV-004",
+        "estado": "En uso",
+        "ubicacion": "Sala de servidores",
+        "imagen": "router.jpg"
+    },
+    {
+        "id": 5,
+        "nombre": "Computadora de escritorio",
+        "categoria": "Computadoras",
+        "marca": "Dell",
+        "modelo": "OptiPlex 7060",
+        "numeroSerie": "INV-005",
+        "estado": "Disponible",
+        "ubicacion": "Deposito",
+        "imagen": "computadora.jpg"
+    }
+]
