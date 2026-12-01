@@ -24,3 +24,10 @@ ion-searchbar {
     margin-bottom: 15px;
     --border-radius: 10px;
 }
+
+ion-select {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid var(--ion-color-medium);
+    border-radius: 8px;
+}

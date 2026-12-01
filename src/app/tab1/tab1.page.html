@@ -10,6 +10,20 @@
 
   <ion-searchbar placeholder="Buscar equipo..." (ionInput)="buscarEquipos($event)">
   </ion-searchbar>
+  <ion-select label="Categoría" label-placement="stacked" interface="popover" [value]="categoriaSeleccionada"
+    (ionChange)="cambiarCategoria($event)">
+
+    <ion-select-option value="Todas">
+      Todas
+    </ion-select-option>
+
+    @for (categoria of categorias; track categoria) {
+    <ion-select-option [value]="categoria">
+      {{ categoria }}
+    </ion-select-option>
+    }
+
+  </ion-select>
 
   <p>Total de equipos: {{ equipos.length }}</p>
   <p>Equipos encontrados: {{ equiposFiltrados.length }}</p>

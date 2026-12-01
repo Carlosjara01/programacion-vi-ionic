@@ -11,7 +11,9 @@ import {
   IonCardTitle,
   IonCardContent,
   IonBadge,
-  IonSearchbar
+  IonSearchbar,
+  IonSelect,
+  IonSelectOption
 } from '@ionic/angular';
 
 import { Equipo } from '../models/equipo';
@@ -32,7 +34,9 @@ import { EquipoService } from '../services/equipo';
     IonCardTitle,
     IonCardContent,
     IonBadge,
-    IonSearchbar
+    IonSearchbar,
+    IonSelect,
+    IonSelectOption
   ],
 })
 export class Tab1Page implements OnInit {
@@ -40,6 +44,8 @@ export class Tab1Page implements OnInit {
   equipos: Equipo[] = [];
   equiposFiltrados: Equipo[] = [];
   busqueda: string = '';
+  categoriaSeleccionada: string = 'Todas';
+  categorias: string[] = [];
 
   constructor(
     private equipoService: EquipoService,
@@ -54,6 +60,9 @@ export class Tab1Page implements OnInit {
     this.equipoService.obtenerEquipos().subscribe({
       next: (datos) => {
         this.equipos = datos;
+        this.categorias = [
+          ...new Set(datos.map(equipo => equipo.categoria))
+        ];
         this.filtrarEquipos();
         console.log('Equipos cargados:', datos);
         this.cdr.detectChanges();
@@ -70,14 +79,31 @@ export class Tab1Page implements OnInit {
     this.cdr.detectChanges();
   }
 
+  cambiarCategoria(event: CustomEvent) {
+    console.log('Evento recibido:', event);
+    this.categoriaSeleccionada = event.detail.value;
+    this.filtrarEquipos();
+    this.cdr.detectChanges();
+
+    console.log('Categoría seleccionada:', this.categoriaSeleccionada);
+    console.log('Equipos encontrados:', this.equiposFiltrados);
+  }
+
   filtrarEquipos() {
     const texto = this.busqueda.toLowerCase().trim();
 
-    this.equiposFiltrados = this.equipos.filter(equipo =>
-      equipo.nombre.toLowerCase().includes(texto) ||
-      equipo.marca.toLowerCase().includes(texto) ||
-      equipo.modelo.toLowerCase().includes(texto) ||
-      equipo.numeroSerie.toLowerCase().includes(texto)
-    );
+    this.equiposFiltrados = this.equipos.filter(equipo => {
+      const coincideBusqueda =
+        equipo.nombre.toLowerCase().includes(texto) ||
+        equipo.marca.toLowerCase().includes(texto) ||
+        equipo.modelo.toLowerCase().includes(texto) ||
+        equipo.numeroSerie.toLowerCase().includes(texto);
+
+      const coincideCategoria =
+        this.categoriaSeleccionada === 'Todas' ||
+        equipo.categoria === this.categoriaSeleccionada;
+
+      return coincideBusqueda && coincideCategoria;
+    });
   }
 }
