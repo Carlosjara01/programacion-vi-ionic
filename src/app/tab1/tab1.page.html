@@ -48,7 +48,7 @@
       <p><strong>Número de serie:</strong> {{ equipo.numeroSerie }}</p>
       <p><strong>Ubicación:</strong> {{ equipo.ubicacion }}</p>
 
-      <ion-badge color="primary">
+      <ion-badge [color]="obtenerColorEstado(equipo.estado)">
         {{ equipo.estado }}
       </ion-badge>
 

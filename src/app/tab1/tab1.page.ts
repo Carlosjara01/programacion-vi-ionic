@@ -106,4 +106,21 @@ export class Tab1Page implements OnInit {
       return coincideBusqueda && coincideCategoria;
     });
   }
+
+  obtenerColorEstado(estado: string): string {
+    switch (estado) {
+      case 'Disponible':
+        return 'success';
+
+      case 'En uso':
+        return 'primary';
+
+      case 'En mantenimiento':
+        return 'warning';
+
+      default:
+        return 'medium';
+    }
+  }
+
 }
