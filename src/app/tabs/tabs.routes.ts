@@ -2,6 +2,7 @@
 import type { Routes } from '@angular/router';
 
 import { TabsPage } from './tabs.page';
+import { perfilGuard } from '../guards/perfil-guard';
 
 export const routes: Routes = [
   {
@@ -14,6 +15,7 @@ export const routes: Routes = [
       },
       {
         path: 'registro',
+        canActivate: [perfilGuard],
         loadComponent: () => import('../tab2/tab2.page').then((m) => m.Tab2Page),
       },
       {
