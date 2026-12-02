@@ -1,4 +1,4 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import {
@@ -41,22 +41,32 @@ import { FormatoSeriePipe } from '../pipes/formato-serie-pipe';
     FormatoSeriePipe
   ],
 })
-export class Tab1Page {
+export class Tab1Page implements OnInit {
 
   equipos: Equipo[] = [];
   equiposFiltrados: Equipo[] = [];
   busqueda: string = '';
   categoriaSeleccionada: string = 'Todas';
   categorias: string[] = [];
+  private primeraEntrada = true;
 
   constructor(
     private equipoService: EquipoService,
     private cdr: ChangeDetectorRef
   ) { }
 
-  ionViewWillEnter() {
-    this.cargarEquipos();
+  ngOnInit(): void {
+  this.cargarEquipos();
+}
+
+ionViewWillEnter(): void {
+  if (this.primeraEntrada) {
+    this.primeraEntrada = false;
+    return;
   }
+
+  this.cargarEquipos();
+}
 
   cargarEquipos() {
     this.equipoService.obtenerEquipos().subscribe({
