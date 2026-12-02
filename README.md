@@ -49,6 +49,7 @@ Aplicación desarrollada con Ionic y Angular, con almacenamiento local y funcion
 | Curso | Cuarto curso |
 | Semestre | Octavo semestre |
 | Asignatura | Programación VI |
+| Docente | Richard Nuñez |
 | Año | 2026 |
 | Proyecto | Inventario Informático |
 
@@ -77,6 +78,7 @@ Los datos iniciales se obtienen desde un archivo JSON mediante HttpClient y post
 ### Equipos
 
 - Listado dinámico de equipos informáticos.
+- Carga inicial mediante ngOnInit.
 - Búsqueda por nombre, marca, modelo y número de serie.
 - Filtrado por categorías.
 - Contador de equipos registrados y resultados encontrados.
@@ -146,6 +148,7 @@ El registro del perfil es un requisito para acceder a la pestaña Registro.
 | Vitest | 5.1.2 | Pruebas unitarias |
 | Java JDK | 21 | Compilación Android |
 | Android SDK | API 36 | Plataforma Android |
+| Gradle | 8.14.3 | Compilación del APK |
 
 ### Herramientas de desarrollo
 
@@ -161,6 +164,8 @@ El registro del perfil es un requisito para acceder a la pestaña Registro.
 | Plantilla Tabs | Tres pestañas personalizadas |
 | JSON | Datos iniciales de equipos |
 | HttpClient | Consumo del archivo JSON |
+| Environments | Configuración centralizada de la ruta JSON |
+| ngOnInit | Carga inicial de equipos |
 | Services | Gestión de equipos y almacenamiento |
 | Storage | Persistencia de equipos y perfil |
 | Forms | Formularios con FormsModule y ngModel |
@@ -194,6 +199,17 @@ Cada equipo contiene los siguientes atributos:
 | estado | string |
 | ubicacion | string |
 | imagen | string |
+
+### Configuración de entornos
+
+La ruta del archivo JSON se encuentra centralizada mediante `environment.apiUrl`.
+
+Archivos de configuración:
+
+- `src/environments/environment.ts`
+- `src/environments/environment.prod.ts`
+
+El servicio EquipoService utiliza esta configuración para recuperar los datos iniciales.
 
 ### Flujo de los datos
 
@@ -376,7 +392,19 @@ npx cap sync android
 npx cap open android
 ```
 
-El APK de depuración se genera desde Android Studio.
+El APK de depuración puede generarse desde Android Studio o directamente mediante Gradle.
+
+### 4. Generar el APK mediante Gradle
+
+Desde PowerShell:
+
+```powershell
+cd android
+.\gradlew.bat assembleDebug
+cd ..
+```
+
+La compilación final se realizó mediante Gradle 8.14.3 y Java JDK 21. El APK fue instalado y probado en un emulador Android API 35 mediante ADB.
 
 ### Información de la aplicación
 
@@ -398,18 +426,18 @@ android/app/build/outputs/apk/debug/app-debug.apk
 
 ## Descarga del APK
 
-La primera versión de Inventario Informático se encuentra disponible en GitHub Releases.
+La versión final de Inventario Informático se encuentra disponible en GitHub Releases.
 
 | Información | Detalle |
 |---|---|
-| Versión | v1.0.0 |
+| Versión | v1.0.1 |
 | Plataforma | Android |
 | Archivo | app-debug.apk |
 | Tamaño | 4,27 MB |
 | Compilación | Debug |
 | Versión mínima de Android | Android 7.0 (API 24) |
 
-[![Descargar APK](https://img.shields.io/badge/Descargar_APK-v1.0.0-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Carlosjara01/programacion-vi-ionic/releases/latest/download/app-debug.apk)
+[![Descargar APK](https://img.shields.io/badge/Descargar_APK-v1.0.1-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Carlosjara01/programacion-vi-ionic/releases/latest/download/app-debug.apk)
 
 [Consultar versiones publicadas](https://github.com/Carlosjara01/programacion-vi-ionic/releases)
 
@@ -433,6 +461,13 @@ Los commits fueron organizados utilizando convenciones como:
 | feat | Incorporación de funcionalidades |
 | refactor | Reorganización del código |
 | docs | Actualización de documentación |
+
+### Versiones publicadas
+
+| Versión | Descripción |
+|---|---|
+| v1.0.0 | Primera versión funcional de la aplicación |
+| v1.0.1 | Versión final con ajustes de configuración y carga inicial |
 
 [Consultar historial de commits](https://github.com/Carlosjara01/programacion-vi-ionic/commits/main/)
 
