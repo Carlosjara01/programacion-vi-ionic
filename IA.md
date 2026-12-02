@@ -7,7 +7,8 @@
 **Carrera:** Ingeniería Informática  
 **Curso:** Cuarto curso  
 **Semestre:** Octavo semestre  
-**Asignatura:** Programación VI  
+**Asignatura:** Programación VI
+**Docente:** Richard Nuñez\
 **Año:** 2026  
 
 ---
@@ -37,6 +38,9 @@ La siguiente tabla resume los principales temas consultados durante el desarroll
 | 7 | Componentes Angular | Actualización de información en pantalla. |
 | 8 | Capacitor y Android Studio | Configuración y compilación para Android. |
 | 9 | Git y GitHub | Control de versiones y publicación del proyecto. |
+| 10 | Environments | Configuración centralizada de la ruta del JSON. |
+| 11 | ngOnInit | Carga inicial y actualización del listado de equipos. |
+| 12 | Gradle y ADB | Compilación, instalación y ejecución del APK actualizado. |
 
 ## 3. Desarrollo del proyecto
 
@@ -64,6 +68,9 @@ Las principales actividades realizadas por el estudiante durante el desarrollo f
 - Ejecución de pruebas unitarias mediante Vitest.
 - Configuración de Android Studio.
 - Compilación y generación del APK de depuración.
+- Generación del APK actualizado mediante Gradle.
+- Instalación y ejecución de la aplicación mediante ADB.
+- Publicación de las versiones v1.0.0 y v1.0.1 en GitHub Releases.
 - Pruebas de funcionamiento en el emulador Android.
 - Verificación del funcionamiento sin conexión a Internet.
 - Obtención y organización de capturas de pantalla.
@@ -79,6 +86,10 @@ Durante el desarrollo se realizaron diferentes ajustes para mejorar el funcionam
 - Recuperación de datos almacenados localmente.
 - Control de acceso a la pestaña Registro mediante un Guard.
 - Ajustes de compatibilidad entre Java, Gradle y Android Studio.
+- Centralización de la ruta del JSON mediante environments.
+- Incorporación de ngOnInit para la carga inicial de equipos.
+- Conservación de ionViewWillEnter para actualizar el listado.
+- Compilación mediante Gradle ante el inconveniente de inicio de Android Studio.
 
 Las correcciones fueron comprobadas mediante pruebas de funcionamiento.
 
@@ -93,7 +104,10 @@ Las correcciones fueron comprobadas mediante pruebas de funcionamiento.
 | Pruebas unitarias fallidas | 0. |
 | Almacenamiento local | Verificado. |
 | Funcionamiento sin conexión | Verificado mediante pruebas funcionales. |
-| Generación del APK | Exitosa, compilación Debug. |
+| Generación del APK | Exitosa, compilación Debug mediante Gradle. |
+| Versión de Gradle | 8.14.3. |
+| Instalación mediante ADB | Exitosa. |
+| Versión final publicada | v1.0.1. |
 | Ejecución en Android | Verificada mediante el emulador. |
 | Pruebas en modo avión | Realizadas en el emulador Android. |
 | Control de versiones | Historial registrado en GitHub. |
