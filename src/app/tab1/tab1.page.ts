@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import {
@@ -39,7 +39,7 @@ import { EquipoService } from '../services/equipo';
     IonSelectOption
   ],
 })
-export class Tab1Page implements OnInit {
+export class Tab1Page {
 
   equipos: Equipo[] = [];
   equiposFiltrados: Equipo[] = [];
@@ -52,7 +52,7 @@ export class Tab1Page implements OnInit {
     private cdr: ChangeDetectorRef
   ) { }
 
-  ngOnInit() {
+  ionViewWillEnter() {
     this.cargarEquipos();
   }
 

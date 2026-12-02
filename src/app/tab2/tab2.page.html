@@ -1,15 +1,90 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Tab 2 </ion-title>
+    <ion-title>Registro</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Registrar equipo</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <form #formulario="ngForm">
+
+        <ion-list>
+
+          <ion-item>
+            <ion-input label="Nombre del equipo" labelPlacement="stacked" placeholder="Ingrese el nombre" name="nombre"
+              [(ngModel)]="nombre" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-select label="Categoría" labelPlacement="stacked" placeholder="Seleccione una categoría"
+              name="categoria" [(ngModel)]="categoria" required>
+
+              @for (item of categorias; track item) {
+              <ion-select-option [value]="item">
+                {{ item }}
+              </ion-select-option>
+              }
+
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Marca" labelPlacement="stacked" placeholder="Ingrese la marca" name="marca"
+              [(ngModel)]="marca" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Modelo" labelPlacement="stacked" placeholder="Ingrese el modelo" name="modelo"
+              [(ngModel)]="modelo" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Número de serie" labelPlacement="stacked" placeholder="Ingrese el número de serie"
+              name="numeroSerie" [(ngModel)]="numeroSerie" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-select label="Estado" labelPlacement="stacked" placeholder="Seleccione un estado" name="estado"
+              [(ngModel)]="estado" required>
+
+              @for (item of estados; track item) {
+              <ion-select-option [value]="item">
+                {{ item }}
+              </ion-select-option>
+              }
+
+            </ion-select>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Ubicación" labelPlacement="stacked" placeholder="Ingrese la ubicación" name="ubicacion"
+              [(ngModel)]="ubicacion" required>
+            </ion-input>
+          </ion-item>
+
+        </ion-list>
+
+
+        <ion-button expand="block" type="button" [disabled]="formulario.invalid || guardando"
+          (click)="guardarEquipo(formulario)">
+          {{ guardando ? 'Guardando...' : 'Guardar equipo' }}
+        </ion-button>
+
+
+      </form>
+
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>

@@ -41,4 +41,33 @@ export class EquipoService {
         return equipos;
     }
 
+    async agregarEquipo(nuevoEquipo: Omit<Equipo, 'id'>): Promise<void> {
+
+        const equipos = await this.cargarEquipos();
+
+        const existe = equipos.some(equipo =>
+            equipo.numeroSerie.trim().toLowerCase() ===
+            nuevoEquipo.numeroSerie.trim().toLowerCase()
+        );
+
+        if (existe) {
+            throw new Error('El número de serie ya existe');
+        }
+
+        const nuevoId = equipos.length > 0
+            ? Math.max(...equipos.map(equipo => equipo.id)) + 1
+            : 1;
+
+        const equipo: Equipo = {
+            ...nuevoEquipo,
+            id: nuevoId
+        };
+
+        equipos.push(equipo);
+
+        await this.almacenamiento.guardar(this.clave, equipos);
+
+        console.log('Equipo registrado:', equipo);
+    }
+
 }
