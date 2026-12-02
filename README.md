@@ -398,9 +398,29 @@ android/app/build/outputs/apk/debug/app-debug.apk
 
 ## Descarga del APK
 
-El archivo APK será publicado en la sección Releases del repositorio.
+La primera versión de Inventario Informático se encuentra disponible en GitHub Releases.
 
-[Consultar GitHub Releases](https://github.com/Carlosjara01/programacion-vi-ionic/releases)
+| Información | Detalle |
+|---|---|
+| Versión | v1.0.0 |
+| Plataforma | Android |
+| Archivo | app-debug.apk |
+| Tamaño | 4,27 MB |
+| Compilación | Debug |
+| Versión mínima de Android | Android 7.0 (API 24) |
+
+[![Descargar APK](https://img.shields.io/badge/Descargar_APK-v1.0.0-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/Carlosjara01/programacion-vi-ionic/releases/latest/download/app-debug.apk)
+
+[Consultar versiones publicadas](https://github.com/Carlosjara01/programacion-vi-ionic/releases)
+
+### Instalación en Android
+
+1. Descargar el archivo APK.
+2. Abrir el archivo desde el dispositivo Android.
+3. Autorizar la instalación desde la fuente correspondiente, si el sistema lo solicita.
+4. Instalar y ejecutar Inventario Informático.
+
+El APK corresponde a una compilación de depuración destinada a pruebas y fines académicos.
 
 ## Control de versiones
 
