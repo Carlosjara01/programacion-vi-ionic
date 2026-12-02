@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Inventario Informático</string>
+    <string name="title_activity_main">Inventario Informático</string>
+    <string name="package_name">py.com.inventario.informatico</string>
+    <string name="custom_url_scheme">py.com.inventario.informatico</string>
+</resources>
