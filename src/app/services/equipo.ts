@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, from, firstValueFrom } from 'rxjs';
 import { Equipo } from '../models/equipo';
+import { environment } from '../../environments/environment';
 import { AlmacenamientoService } from './almacenamiento';
 
 @Injectable({
@@ -10,7 +11,7 @@ import { AlmacenamientoService } from './almacenamiento';
 })
 export class EquipoService {
 
-    private url = 'assets/data/equipos.json';
+    private url = environment.apiUrl;
     private clave = 'equipos';
 
     constructor(
