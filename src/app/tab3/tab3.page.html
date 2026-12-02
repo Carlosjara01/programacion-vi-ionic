@@ -1,15 +1,78 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Tab 3 </ion-title>
+  <ion-toolbar color="primary">
+    <ion-title>Perfil</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="ion-padding">
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        Responsable del inventario
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <form #formulario="ngForm">
+
+        <ion-list>
+
+          <ion-item>
+            <ion-input label="Nombre y apellido" labelPlacement="stacked" placeholder="Ingrese su nombre" name="nombre"
+              [(ngModel)]="nombre" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Correo electrónico" labelPlacement="stacked" type="email" placeholder="Ingrese su correo"
+              name="correo" [(ngModel)]="correo" required email>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Departamento" labelPlacement="stacked" placeholder="Ingrese su departamento"
+              name="departamento" [(ngModel)]="departamento" required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input label="Cargo" labelPlacement="stacked" placeholder="Ingrese su cargo" name="cargo"
+              [(ngModel)]="cargo" required>
+            </ion-input>
+          </ion-item>
+
+        </ion-list>
+
+        <ion-button expand="block" type="button" class="ion-margin-top" [disabled]="formulario.invalid"
+          (click)="guardarPerfil()">
+
+          Guardar perfil
+
+        </ion-button>
+
+      </form>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-card>
+
+    <ion-card-header>
+      <ion-card-title>
+        Información de la aplicación
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p>Sistema de inventario informático</p>
+      <p>Programación VI</p>
+      <p>Universidad del Norte</p>
+    </ion-card-content>
+
+  </ion-card>
+
 </ion-content>
