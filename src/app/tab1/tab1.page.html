@@ -45,7 +45,7 @@
       <p><strong>Marca:</strong> {{ equipo.marca }}</p>
       <p><strong>Modelo:</strong> {{ equipo.modelo }}</p>
       <p><strong>Categoría:</strong> {{ equipo.categoria }}</p>
-      <p><strong>Número de serie:</strong> {{ equipo.numeroSerie }}</p>
+      <p><strong>Número de serie:</strong> {{ equipo.numeroSerie | formatoSerie }}</p>
       <p><strong>Ubicación:</strong> {{ equipo.ubicacion }}</p>
 
       <ion-badge [color]="obtenerColorEstado(equipo.estado)">

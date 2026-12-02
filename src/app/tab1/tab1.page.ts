@@ -18,6 +18,7 @@ import {
 
 import { Equipo } from '../models/equipo';
 import { EquipoService } from '../services/equipo';
+import { FormatoSeriePipe } from '../pipes/formato-serie-pipe';
 
 @Component({
   selector: 'app-tab1',
@@ -36,7 +37,8 @@ import { EquipoService } from '../services/equipo';
     IonBadge,
     IonSearchbar,
     IonSelect,
-    IonSelectOption
+    IonSelectOption,
+    FormatoSeriePipe
   ],
 })
 export class Tab1Page {
